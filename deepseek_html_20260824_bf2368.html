@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎧 Listening Quiz – Introducing Myself</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(145deg, #f5f9ff 0%, #dae6f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .quiz-card {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 40px 45px 45px;
+            box-shadow: 0 25px 50px -10px rgba(0, 20, 50, 0.3),
+                        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            transition: 0.3s;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #0b2b4a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #3d5f7a;
+            border-left: 5px solid #4a9eff;
+            padding-left: 18px;
+            margin-bottom: 30px;
+            font-weight: 450;
+            background: #eef4fc;
+            border-radius: 0 20px 20px 0;
+            line-height: 1.5;
+            padding: 12px 20px;
+        }
+
+        .subhead strong {
+            color: #0b2b4a;
+        }
+
+        .question-block {
+            background: #f8fbfe;
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            border: 1px solid #e2edf7;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .question-block:hover {
+            background: #f4f9ff;
+            border-color: #b6d4f0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #133854;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .q-number {
+            display: inline-block;
+            background: #1f5a8e;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            text-align: center;
+            line-height: 28px;
+            flex-shrink: 0;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px 30px;
+            padding-left: 8px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            color: #1b3f5c;
+            cursor: pointer;
+            transition: 0.15s;
+            padding: 4px 6px;
+            border-radius: 30px;
+        }
+
+        .option:hover {
+            background: #e0edfc;
+            transform: translateX(3px);
+        }
+
+        .option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1f6bb8;
+            cursor: pointer;
+            flex-shrink: 0;
+            border-radius: 6px;
+            transition: 0.15s;
+            transform: scale(1);
+        }
+
+        .option input[type="checkbox"]:checked {
+            accent-color: #0f4b7a;
+            transform: scale(1.1);
+        }
+
+        .option input[type="checkbox"]:checked + span {
+            font-weight: 600;
+            color: #0a2d4a;
+        }
+
+        .footer-actions {
+            margin-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            border-top: 2px dashed #c6dae9;
+            padding-top: 28px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: white;
+            border: 1.5px solid #bed6ec;
+            padding: 10px 26px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1a4d74;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f3f8ff;
+        }
+
+        .btn:hover {
+            background: #dceaff;
+            border-color: #7bafdd;
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(28, 78, 128, 0.12);
+        }
+
+        .btn-primary {
+            background: #154a74;
+            border-color: #154a74;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0e3857;
+            border-color: #0e3857;
+        }
+
+        .btn-outline {
+            background: transparent;
+        }
+
+        .counter-badge {
+            background: #e7f0fa;
+            border-radius: 60px;
+            padding: 6px 22px;
+            font-size: 0.95rem;
+            color: #1d4d72;
+            font-weight: 500;
+            border: 1px solid #c7dcee;
+        }
+
+        .counter-badge span {
+            font-weight: 700;
+            color: #082d48;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-card { padding: 25px 18px; }
+            h1 { font-size: 1.6rem; flex-wrap: wrap; }
+            .options { gap: 10px 20px; }
+            .question-block { padding: 15px 14px; }
+            .footer-actions { flex-direction: column; align-items: stretch; }
+            .btn-group { justify-content: center; }
+            .counter-badge { text-align: center; }
+        }
+
+        /* Подсказка */
+        .podcast-hint {
+            background: #e5eff9;
+            border-radius: 30px;
+            padding: 10px 22px;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #1f4970;
+            border: 1px solid #bcd1e7;
+        }
+
+        .podcast-hint span {
+            font-size: 1.5rem;
+        }
+
+        /* бейдж "ответов" */
+        .check-count {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+
+    <h1>
+        <span>🎧</span> Listening Quiz
+    </h1>
+    <div class="subhead">
+        🎙️ Podcast: <strong>“Introducing Myself”</strong> — guest <strong>Tom</strong><br />
+        👂 Listen carefully and <strong>check (✔)</strong> the correct answer for each question.
+    </div>
+
+    <div class="podcast-hint">
+        <span>🔊</span> You can listen to the podcast and tick the boxes as you go.
+    </div>
+
+    <!-- Контейнер для всех вопросов -->
+    <div id="quizContainer">
+
+        <!-- Вопросы будут вставлены JS -->
+    </div>
+
+    <!-- Нижняя панель -->
+    <div class="footer-actions">
+        <div class="btn-group">
+            <button class="btn btn-outline" id="resetBtn">⟳ Сбросить всё</button>
+            <button class="btn btn-primary" id="countBtn">✔ Подсчитать ответы</button>
+        </div>
+        <div class="counter-badge" id="counterDisplay">
+            ✅ Отмечено: <span id="checkedCount">0</span> / <span id="totalCount">15</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    (function() {
+
+        // -------- ДАННЫЕ ВОПРОСОВ --------
+        const questions = [
+            {
+                id: 1,
+                text: "What is the guest's name?",
+                options: ["Sam", "Tom", "John"]
+            },
+            {
+                id: 2,
+                text: "Where is Tom from?",
+                options: ["The USA", "Canada", "Australia"]
+            },
+            {
+                id: 3,
+                text: "Where does Tom live now?",
+                options: ["Toronto", "London", "New York City"]
+            },
+            {
+                id: 4,
+                text: "How old is Tom?",
+                options: ["20", "25", "30"]
+            },
+            {
+                id: 5,
+                text: "When is Tom's birthday?",
+                options: ["July 10th", "June 10th", "July 20th"]
+            },
+            {
+                id: 6,
+                text: "What is Tom's job?",
+                options: ["A doctor", "A teacher", "A student"]
+            },
+            {
+                id: 7,
+                text: "What does Tom teach?",
+                options: ["English", "History", "Mathematics"]
+            },
+            {
+                id: 8,
+                text: "Where does he teach?",
+                options: ["At a university", "At a high school", "At a language school"]
+            },
+            {
+                id: 9,
+                text: "How does Tom feel about his job?",
+                options: ["He loves it.", "He doesn't like it.", "He is not sure."]
+            },
+            {
+                id: 10,
+                text: "What are Tom's hobbies?",
+                options: ["Reading and playing soccer", "Cooking and swimming", "Watching films and dancing"]
+            },
+            {
+                id: 11,
+                text: "What kind of books does Tom like?",
+                options: ["History books", "Science books", "Adventure books"]
+            },
+            {
+                id: 12,
+                text: "When does Tom play soccer?",
+                options: ["In the mornings", "After work", "On weekends"]
+            },
+            {
+                id: 13,
+                text: "Who does he play soccer with?",
+                options: ["His brother", "His friends", "His students"]
+            },
+            {
+                id: 14,
+                text: "Is Tom a good cook?",
+                options: ["Yes, he is.", "No, he isn't.", "He isn't sure."]
+            },
+            {
+                id: 15,
+                text: "What is Tom's favourite food?",
+                options: ["Pasta", "Pizza", "Burgers"]
+            }
+        ];
+
+        const container = document.getElementById('quizContainer');
+
+        // -------- ОТРИСОВКА ВОПРОСОВ --------
+        function renderQuestions() {
+            let html = '';
+            questions.forEach((q, index) => {
+                const number = index + 1;
+                html += `<div class="question-block" data-qid="${q.id}">`;
+                html += `<div class="question-text"><span class="q-number">${number}</span> ${q.text}</div>`;
+                html += `<div class="options">`;
+
+                q.options.forEach(opt => {
+                    // создаём уникальный id для чекбокса: q-{qid}-{opt}
+                    const optId = `q${q.id}_${opt.replace(/\s+/g, '')}`;
+                    html += `<label class="option" for="${optId}">
+                                <input type="checkbox" id="${optId}" data-qid="${q.id}" data-opt="${opt}" />
+                                <span>${opt}</span>
+                             </label>`;
+                });
+
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+
+            // обновить счётчик после рендера
+            updateCounter();
+        }
+
+        // -------- ПОДСЧЁТ ОТМЕЧЕННЫХ --------
+        function updateCounter() {
+            const checkboxes = document.querySelectorAll('#quizContainer input[type="checkbox"]');
+            let checked = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) checked++;
+            });
+            document.getElementById('checkedCount').textContent = checked;
+            document.getElementById('totalCount').textContent = questions.length; // 15
+        }
+
+        // -------- СБРОС --------
+        function resetAll() {
+            const checkboxes = document.querySelectorAll('#quizContainer input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+            });
+            updateCounter();
+        }
+
+        // -------- ПОДСЧЁТ (кнопка) с сообщением --------
+        function showCountAlert() {
+            const checkboxes = document.querySelectorAll('#quizContainer input[type="checkbox"]');
+            let checked = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) checked++;
+            });
+            const total = questions.length;
+            alert(`📊 Вы отметили ${checked} из ${total} вопросов.`);
+        }
+
+        // -------- СОБЫТИЯ --------
+        // делегирование: при клике на чекбокс обновляем счётчик
+        container.addEventListener('change', function(e) {
+            if (e.target && e.target.matches('input[type="checkbox"]')) {
+                updateCounter();
+            }
+        });
+
+        // кнопка сброса
+        document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+        // кнопка подсчёта
+        document.getElementById('countBtn').addEventListener('click', showCountAlert);
+
+        // -------- СТАРТ --------
+        renderQuestions();
+
+        // дополнительно: при загрузке показать актуальный счёт
+        // уже вызван внутри renderQuestions
+
+    })();
+</script>
+
+</body>
+</html>

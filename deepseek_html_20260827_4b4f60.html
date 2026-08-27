@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 At home — States & Feelings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f4f0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 30px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 960px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+            padding: 36px 44px;
+            border: 1px solid #e8e0d8;
+        }
+
+        h1 {
+            font-size: 2.0rem;
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.2rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #5f6a7a;
+            border-bottom: 2px solid #eae3dc;
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+        }
+
+        .category {
+            background: #fcf9f6;
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e6ddd4;
+            transition: background 0.1s;
+        }
+
+        .category:hover {
+            background: #faf6f2;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .category-header .icon {
+            font-size: 1.4rem;
+        }
+
+        .category-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .category-header .badge {
+            background: #e8e0d8;
+            color: #5f6a7a;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 40px;
+            margin-left: 4px;
+        }
+
+        .expression-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 20px;
+        }
+
+        .expression-item {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding: 4px 4px 4px 0;
+            border-bottom: 1px dashed #ece4dc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .expression-item:last-child {
+            border-bottom: none;
+        }
+
+        .expression-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: #b85a1a;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .expression-item .en {
+            color: #1e2a3a;
+            font-weight: 500;
+        }
+
+        .expression-item .transcription {
+            color: #7f8c8d;
+            font-size: 0.78rem;
+            font-style: italic;
+            background: #f0ece6;
+            padding: 0 8px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .expression-item .ru {
+            color: #5f6a7a;
+            font-size: 0.85rem;
+        }
+
+        .tg-footer {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 2px solid #e8e0d8;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #5f6a7a;
+        }
+
+        .tg-footer a {
+            color: #b85a1a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .tg-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-pdf {
+            background: #b85a1a;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 10px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            box-shadow: 0 4px 14px rgba(184, 90, 26, 0.25);
+            transition: background 0.15s;
+        }
+
+        .btn-pdf:hover {
+            background: #9e4a14;
+        }
+
+        .progress-bar {
+            margin: 6px 0 16px 0;
+            font-size: 0.85rem;
+            color: #5f6a7a;
+            text-align: right;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0.1in;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                padding: 24px 28px;
+            }
+            .category {
+                background: #faf8f6;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+            }
+            .category:hover {
+                background: #faf8f6;
+            }
+            .btn-pdf {
+                display: none;
+            }
+            .expression-item input[type="checkbox"] {
+                accent-color: #555;
+            }
+            .expression-item .transcription {
+                background: #eee;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 20px 16px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .expression-list {
+                grid-template-columns: 1fr;
+            }
+            .category {
+                padding: 14px 16px;
+            }
+            .expression-item .transcription {
+                white-space: normal;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Шапка -->
+    <h1>🏠 At home — States &amp; Feelings</h1>
+    <div class="subhead">Выражения для описания состояний в разных ситуациях</div>
+
+    <!-- Прогресс (для интерактива) -->
+    <div class="progress-bar">
+        ✅ Отмечайте выражения, которые вы уже освоили
+    </div>
+
+    <!-- КАТЕГОРИЯ 1 — AT HOME -->
+    <div class="category">
+        <div class="category-header">
+            <span class="icon">🏠</span>
+            <h2>1. At home</h2>
+            <span class="badge">утро · вечер · выходной</span>
+        </div>
+        <div class="expression-list">
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m still half asleep.</span> <span class="transcription">/aɪm stɪl hɑːf əˈsliːp/</span> <span class="ru">— Я ещё толком не проснулась.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m feeling a bit off.</span> <span class="transcription">/aɪm ˈfiːlɪŋ ə bɪt ɒf/</span> <span class="ru">— Я как-то не очень себя чувствую.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m worn out.</span> <span class="transcription">/aɪm wɔːn aʊt/</span> <span class="ru">— Я совершенно вымоталась.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I could use some rest.</span> <span class="transcription">/aɪ kʊd juːz sʌm rest/</span> <span class="ru">— Мне бы не помешало отдохнуть.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m not in the mood for anything.</span> <span class="transcription">/aɪm nɒt ɪn ðə muːd fɔːr ˈeniθɪŋ/</span> <span class="ru">— Мне вообще ничего не хочется.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m in a good mood today.</span> <span class="transcription">/aɪm ɪn ə ɡʊd muːd təˈdeɪ/</span> <span class="ru">— Я сегодня в хорошем настроении.</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- КАТЕГОРИЯ 2 — AT WORK -->
+    <div class="category">
+        <div class="category-header">
+            <span class="icon">💼</span>
+            <h2>2. At work</h2>
+            <span class="badge">офис · задачи · дедлайны</span>
+        </div>
+        <div class="expression-list">
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m a bit stressed out.</span> <span class="transcription">/aɪm ə bɪt strest aʊt/</span> <span class="ru">— Я немного на нервах.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m swamped.</span> <span class="transcription">/aɪm swɒmpt/</span> <span class="ru">— Я завалена работой.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’ve got a lot on my plate.</span> <span class="transcription">/aɪv ɡɒt ə lɒt ɒn maɪ pleɪt/</span> <span class="ru">— У меня сейчас куча всего.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m feeling overwhelmed.</span> <span class="transcription">/aɪm ˈfiːlɪŋ ˌəʊvəˈwelmd/</span> <span class="ru">— Я чувствую себя перегруженной.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I need a quick break.</span> <span class="transcription">/aɪ niːd ə kwɪk breɪk/</span> <span class="ru">— Мне нужен небольшой перерыв.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m good to go.</span> <span class="transcription">/aɪm ɡʊd tə ɡəʊ/</span> <span class="ru">— Я готова / можно начинать.</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- КАТЕГОРИЯ 3 — AT A CAFÉ / RESTAURANT -->
+    <div class="category">
+        <div class="category-header">
+            <span class="icon">☕</span>
+            <h2>3. At a café / restaurant</h2>
+            <span class="badge">еда · напитки · настроение</span>
+        </div>
+        <div class="expression-list">
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m starving.</span> <span class="transcription">/aɪm ˈstɑːvɪŋ/</span> <span class="ru">— Я ужасно голодна.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I could really go for a coffee.</span> <span class="transcription">/aɪ kʊd ˈrɪəli ɡəʊ fɔːr ə ˈkɒfi/</span> <span class="ru">— Я бы сейчас с удовольствием выпила кофе.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m in the mood for something sweet.</span> <span class="transcription">/aɪm ɪn ðə muːd fɔːr ˈsʌmθɪŋ swiːt/</span> <span class="ru">— Мне хочется чего-нибудь сладкого.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m not really hungry.</span> <span class="transcription">/aɪm nɒt ˈrɪəli ˈhʌŋɡri/</span> <span class="ru">— Я не очень голодна.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m full.</span> <span class="transcription">/aɪm fʊl/</span> <span class="ru">— Я сыта.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">That hit the spot.</span> <span class="transcription">/ðæt hɪt ðə spɒt/</span> <span class="ru">— Вот это было именно то, что нужно.</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- КАТЕГОРИЯ 4 — IN A SHOP / OUTSIDE -->
+    <div class="category">
+        <div class="category-header">
+            <span class="icon">🛍️</span>
+            <h2>4. In a shop / outside</h2>
+            <span class="badge">покупки · прогулки · спешка</span>
+        </div>
+        <div class="expression-list">
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m just looking.</span> <span class="transcription">/aɪm dʒʌst ˈlʊkɪŋ/</span> <span class="ru">— Я просто смотрю.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m in no rush.</span> <span class="transcription">/aɪm ɪn nəʊ rʌʃ/</span> <span class="ru">— Я никуда не тороплюсь.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m in a hurry.</span> <span class="transcription">/aɪm ɪn ə ˈhʌri/</span> <span class="ru">— Я спешу.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m a bit lost.</span> <span class="transcription">/aɪm ə bɪt lɒst/</span> <span class="ru">— Я немного заблудилась / не понимаю, куда идти.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m not sure.</span> <span class="transcription">/aɪm nɒt ʃɔːr/</span> <span class="ru">— Я не уверена.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m all set.</span> <span class="transcription">/aɪm ɔːl set/</span> <span class="ru">— Всё, я готова / мне больше ничего не нужно.</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- КАТЕГОРИЯ 5 — IN THE EVENING -->
+    <div class="category">
+        <div class="category-header">
+            <span class="icon">🌙</span>
+            <h2>5. In the evening</h2>
+            <span class="badge">усталость · отдых · расслабление</span>
+        </div>
+        <div class="expression-list">
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’ve had a long day.</span> <span class="transcription">/aɪv hæd ə lɒŋ deɪ/</span> <span class="ru">— У меня был тяжёлый день.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m exhausted.</span> <span class="transcription">/aɪm ɪɡˈzɔːstɪd/</span> <span class="ru">— Я совершенно без сил.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I just want to switch off.</span> <span class="transcription">/aɪ dʒʌst wɒnt tə swɪtʃ ɒf/</span> <span class="ru">— Я просто хочу отключиться / расслабиться.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m ready to call it a day.</span> <span class="transcription">/aɪm ˈredi tə kɔːl ɪt ə deɪ/</span> <span class="ru">— Я готова закончить на сегодня.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m not up for going out.</span> <span class="transcription">/aɪm nɒt ʌp fɔːr ˈɡəʊɪŋ aʊt/</span> <span class="ru">— Я не хочу / не в состоянии куда-то идти.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I could use an early night.</span> <span class="transcription">/aɪ kʊd juːz ən ˈɜːli naɪt/</span> <span class="ru">— Мне бы не помешало лечь пораньше.</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- КАТЕГОРИЯ 6 — IN THE MORNING -->
+    <div class="category">
+        <div class="category-header">
+            <span class="icon">🌅</span>
+            <h2>6. In the morning</h2>
+            <span class="badge">просыпание · спешка · готовность</span>
+        </div>
+        <div class="expression-list">
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m wide awake.</span> <span class="transcription">/aɪm waɪd əˈweɪk/</span> <span class="ru">— Я совсем не хочу спать / полностью проснулась.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m still half asleep.</span> <span class="transcription">/aɪm stɪl hɑːf əˈsliːp/</span> <span class="ru">— Я ещё сонная.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m not fully awake yet.</span> <span class="transcription">/aɪm nɒt ˈfʊli əˈweɪk jet/</span> <span class="ru">— Я ещё не совсем проснулась.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m running late.</span> <span class="transcription">/aɪm ˈrʌnɪŋ leɪt/</span> <span class="ru">— Я опаздываю.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m in a rush.</span> <span class="transcription">/aɪm ɪn ə rʌʃ/</span> <span class="ru">— Я спешу.</span>
+            </label>
+            <label class="expression-item">
+                <input type="checkbox"> <span class="en">I’m ready to go.</span> <span class="transcription">/aɪm ˈredi tə ɡəʊ/</span> <span class="ru">— Я готова идти.</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <div class="tg-footer">
+        <span style="opacity:0.6;">📱</span>
+        <strong>Связь с преподавателем:</strong>
+        <a href="#" onclick="return false;">@commander_cotty</a> (Telegram)
+    </div>
+
+</div>
+
+<!-- КНОПКА PDF -->
+<div style="text-align: center; margin-top: 6px;">
+    <button class="btn-pdf" onclick="window.print()">📄 Сохранить как PDF</button>
+    <p style="margin-top: 4px; font-size: 0.8rem; color: #7f8c8d;">Нажмите, затем выберите «Сохранить как PDF»</p>
+</div>
+
+</body>
+</html>

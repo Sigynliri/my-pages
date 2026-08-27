@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎧 Listening — Three Conversations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f4f0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 30px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 820px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+            padding: 36px 44px;
+            border: 1px solid #e8e0d8;
+        }
+
+        h1 {
+            font-size: 2.0rem;
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: -0.3px;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #5f6a7a;
+            border-bottom: 2px solid #eae3dc;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            background: #fcf9f6;
+            border-radius: 14px;
+            padding: 12px 18px;
+            border: 1px solid #e6ddd4;
+            margin-bottom: 22px;
+            font-size: 0.95rem;
+            color: #2c3e50;
+        }
+
+        .instructions .icon {
+            font-size: 1.2rem;
+            margin-right: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+            margin-top: 6px;
+        }
+
+        th {
+            background: #f0eae4;
+            color: #2c3e50;
+            font-weight: 600;
+            padding: 12px 10px;
+            text-align: center;
+            border: 1px solid #ddd6ce;
+            font-size: 0.9rem;
+        }
+
+        th:first-child {
+            text-align: left;
+            padding-left: 16px;
+            min-width: 100px;
+        }
+
+        td {
+            padding: 10px 8px;
+            text-align: center;
+            border: 1px solid #ddd6ce;
+            vertical-align: middle;
+        }
+
+        td:first-child {
+            text-align: left;
+            padding-left: 16px;
+            font-weight: 500;
+            color: #1e2a3a;
+        }
+
+        .row-even {
+            background: #fcf9f6;
+        }
+
+        .row-odd {
+            background: #ffffff;
+        }
+
+        .checkbox-cell {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .checkbox-cell input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #b85a1a;
+            cursor: pointer;
+            margin: 0 auto;
+        }
+
+        .checkbox-cell .label {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-left: 2px;
+        }
+
+        .tg-footer {
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 2px solid #e8e0d8;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #5f6a7a;
+        }
+
+        .tg-footer a {
+            color: #b85a1a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .tg-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-pdf {
+            background: #b85a1a;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 10px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            box-shadow: 0 4px 14px rgba(184, 90, 26, 0.25);
+            transition: background 0.15s;
+        }
+
+        .btn-pdf:hover {
+            background: #9e4a14;
+        }
+
+        .example-row td:first-child {
+            font-weight: 600;
+            color: #b85a1a;
+        }
+
+        .example-row .checkbox-cell input[type="checkbox"] {
+            accent-color: #b85a1a;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0.1in;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                padding: 24px 28px;
+            }
+            .btn-pdf {
+                display: none;
+            }
+            th {
+                background: #eae3dc;
+            }
+            .row-even {
+                background: #f8f6f4;
+            }
+            .row-odd {
+                background: #ffffff;
+            }
+            .checkbox-cell input[type="checkbox"] {
+                accent-color: #555;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .container {
+                padding: 20px 16px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            th {
+                padding: 8px 4px;
+                font-size: 0.75rem;
+            }
+            td {
+                padding: 6px 4px;
+            }
+            td:first-child {
+                padding-left: 8px;
+            }
+            .checkbox-cell input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+            }
+            .checkbox-cell .label {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Шапка -->
+    <h1>🎧 Listening</h1>
+    <div class="subhead">Three conversations · Tick (✓) the correct box for each person</div>
+
+    <!-- Инструкция -->
+    <div class="instructions">
+        <span class="icon">🎧</span>
+        <strong>Instructions:</strong> Listen to the three conversations. For each person, tick (<strong>✓</strong>) the correct box — 
+        <strong>on business</strong>, <strong>on holiday</strong>, or <strong>to study</strong>.
+    </div>
+
+    <!-- Таблица -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>on business</th>
+                <th>on holiday</th>
+                <th>to study</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Paul — пример с проставленной галочкой (образец) -->
+            <tr class="example-row">
+                <td><strong>Paul</strong> <span style="font-size:0.7rem; color:#7f8c8d; font-weight:400;">(example)</span></td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox" checked disabled>
+                        <span class="label">✓</span>
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox" disabled>
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox" disabled>
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Havva -->
+            <tr class="row-even">
+                <td><strong>Havva</strong></td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Josué -->
+            <tr class="row-odd">
+                <td><strong>Josué</strong></td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Alisa -->
+            <tr class="row-even">
+                <td><strong>Alisa</strong></td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Sunil -->
+            <tr class="row-odd">
+                <td><strong>Sunil</strong></td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Julie -->
+            <tr class="row-even">
+                <td><strong>Julie</strong></td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox">
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Футер с Telegram -->
+    <div class="tg-footer">
+        <span style="opacity:0.6;">📱</span>
+        <strong>Связь с преподавателем:</strong>
+        <a href="#" onclick="return false;">@commander_cotty</a> (Telegram)
+    </div>
+
+</div>
+
+<!-- Кнопка PDF -->
+<div style="text-align: center; margin-top: 6px;">
+    <button class="btn-pdf" onclick="window.print()">📄 Сохранить как PDF</button>
+    <p style="margin-top: 4px; font-size: 0.8rem; color: #7f8c8d;">Нажмите, затем выберите «Сохранить как PDF»</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Focus – verb be (I/you)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f4f0;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 30px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 860px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+            padding: 36px 44px;
+            border: 1px solid #e8e0d8;
+        }
+
+        h1 {
+            font-size: 2.0rem;
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.2rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #5f6a7a;
+            border-bottom: 2px solid #eae3dc;
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+        }
+
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px 40px;
+            margin: 12px 0 18px 0;
+        }
+
+        .grammar-box {
+            background: #fcf9f6;
+            border-radius: 18px;
+            padding: 16px 18px;
+            border: 1px solid #e6ddd4;
+        }
+
+        .grammar-box h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #d8cfc5;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            padding: 5px 0;
+            font-size: 1rem;
+            border-bottom: 1px dashed #ece4dc;
+        }
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .pronoun {
+            font-weight: 600;
+            color: #1e2a3a;
+            width: 48px;
+            flex-shrink: 0;
+        }
+
+        .verb {
+            font-weight: 600;
+            color: #b85a1a;
+            margin-right: 4px;
+        }
+
+        .example {
+            color: #2c3e50;
+            font-weight: 400;
+        }
+
+        .short-answer {
+            font-weight: 500;
+            color: #1e2a3a;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 10px;
+            border-top: 1px solid #e6ddd4;
+            padding-top: 10px;
+        }
+
+        .question-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 8px;
+            padding: 6px 0;
+            font-size: 1rem;
+            border-bottom: 1px dashed #ece4dc;
+        }
+        .question-row:last-child {
+            border-bottom: none;
+        }
+
+        .question-word {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .question-pronoun {
+            font-weight: 600;
+            color: #1e2a3a;
+        }
+
+        .fill-input {
+            display: inline-block;
+            min-width: 70px;
+            border: none;
+            border-bottom: 2px solid #b85a1a;
+            background: #fcf5ee;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #b85a1a;
+            padding: 0 4px;
+            margin: 0 4px;
+            height: 1.6em;
+            text-align: center;
+            font-family: inherit;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .fill-input:focus {
+            outline: none;
+            border-bottom-color: #8f4a1a;
+            background: #f5e5d8;
+        }
+
+        .fill-input-sm {
+            min-width: 50px;
+        }
+
+        .fill-input-md {
+            min-width: 70px;
+        }
+
+        .fill-input-lg {
+            min-width: 96px;
+        }
+
+        .ref-link {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #5f6a7a;
+            border-top: 1px solid #e6ddd4;
+            padding-top: 16px;
+            text-align: right;
+        }
+
+        .ref-link a {
+            color: #b85a1a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .ref-link a:hover {
+            text-decoration: underline;
+        }
+
+        .tg-footer {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 2px solid #e8e0d8;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #5f6a7a;
+        }
+
+        .tg-footer a {
+            color: #b85a1a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .tg-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-pdf {
+            background: #b85a1a;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 10px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            box-shadow: 0 4px 14px rgba(184, 90, 26, 0.25);
+            transition: background 0.15s;
+        }
+
+        .btn-pdf:hover {
+            background: #9e4a14;
+        }
+
+        .instruction-note {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            background: #f8f4f0;
+            padding: 6px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0.1in;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                padding: 24px 28px;
+            }
+            .grammar-box {
+                background: #faf8f6;
+            }
+            .btn-pdf {
+                display: none;
+            }
+            .fill-input {
+                border-bottom: 2px solid #555;
+                background: #f5f0eb;
+                color: #1e2a3a;
+            }
+            .fill-input:focus {
+                background: #f5f0eb;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .container {
+                padding: 20px 16px;
+            }
+            .grammar-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .row {
+                font-size: 0.9rem;
+            }
+            .question-row {
+                font-size: 0.9rem;
+            }
+            .pronoun {
+                width: 40px;
+            }
+            .fill-input {
+                min-width: 50px;
+                font-size: 0.9rem;
+            }
+            .fill-input-lg {
+                min-width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Заголовок -->
+    <h1>📘 Grammar Focus</h1>
+    <div class="subhead">verb <strong>be</strong> (I / you) · positive, negative, questions &amp; short answers</div>
+
+    <!-- Инструкция -->
+    <div style="margin-bottom: 16px;">
+        <span class="instruction-note">✏️ Заполните пропуски, используя правильную форму глагола <strong>to be</strong></span>
+    </div>
+
+    <!-- Таблица-сетка -->
+    <div class="grammar-grid">
+
+        <!-- ЛЕВАЯ КОЛОНКА: Positive + Negative -->
+        <div>
+
+            <!-- Positive -->
+            <div class="grammar-box">
+                <h3>✅ Positive (+)</h3>
+                <div class="row">
+                    <span class="pronoun">I</span>
+                    <span class="verb">
+                        <input type="text" class="fill-input fill-input-sm" placeholder="___" aria-label="Fill in the verb for I">
+                    </span>
+                    <span class="example">Paul.</span>
+                </div>
+                <div class="row">
+                    <span class="pronoun">You</span>
+                    <span class="verb">
+                        <input type="text" class="fill-input fill-input-sm" placeholder="___" aria-label="Fill in the verb for You (positive)">
+                    </span>
+                    <span class="example">here on holiday.</span>
+                </div>
+            </div>
+
+            <!-- Negative -->
+            <div class="grammar-box" style="margin-top: 12px;">
+                <h3>❌ Negative (–)</h3>
+                <div class="row">
+                    <span class="pronoun">I</span>
+                    <span class="verb">
+                        <input type="text" class="fill-input fill-input-md" placeholder="______" aria-label="Fill in the negative form for I">
+                    </span>
+                    <span class="example">here on holiday.</span>
+                </div>
+                <div class="row">
+                    <span class="pronoun">You</span>
+                    <span class="verb">
+                        <input type="text" class="fill-input fill-input-sm" placeholder="____" aria-label="Fill in the negative form for You">
+                    </span>
+                    <span class="example">here to study.</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Questions + Short answers -->
+        <div>
+
+            <!-- Questions -->
+            <div class="grammar-box">
+                <h3>❓ Questions (?)</h3>
+                <div class="question-row">
+                    <span class="question-word">
+                        <input type="text" class="fill-input fill-input-sm" placeholder="___" aria-label="Fill in the question word">
+                    </span>
+                    <span class="question-pronoun">you</span>
+                    <span class="example">Alisa?</span>
+                </div>
+                <div class="note">
+                    <span style="font-weight: 600; color: #b85a1a;">_____</span> + <span class="question-pronoun">you</span> + … ?
+                </div>
+            </div>
+
+            <!-- Short answers -->
+            <div class="grammar-box" style="margin-top: 12px;">
+                <h3>🔹 Short answers</h3>
+                <div class="row">
+                    <span class="short-answer">(+) Yes,</span>
+                    <span class="verb">
+                        <input type="text" class="fill-input fill-input-sm" placeholder="____" aria-label="Fill in the short answer positive">
+                    </span>
+                </div>
+                <div class="row">
+                    <span class="short-answer">(–) No,</span>
+                    <span class="verb">
+                        <input type="text" class="fill-input fill-input-md" placeholder="______" aria-label="Fill in the short answer negative">
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Ссылка на Grammar Reference -->
+    <div class="ref-link">
+        → <a href="#">Grammar Reference page 116</a>
+    </div>
+
+    <!-- Футер с Telegram -->
+    <div class="tg-footer">
+        <span style="opacity:0.6;">📱</span>
+        <strong>Связь с преподавателем:</strong>
+        <a href="#" onclick="return false;">@commander_cotty</a> (Telegram)
+    </div>
+
+</div>
+
+<!-- Кнопка PDF -->
+<div style="text-align: center; margin-top: 6px;">
+    <button class="btn-pdf" onclick="window.print()">📄 Сохранить как PDF</button>
+    <p style="margin-top: 4px; font-size: 0.8rem; color: #7f8c8d;">Нажмите, затем выберите «Сохранить как PDF»</p>
+</div>
+
+</body>
+</html>
